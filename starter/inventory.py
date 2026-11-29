@@ -10,20 +10,33 @@ Run it from your repo's top folder (not from inside this folder):
 Before your final push you'll rename this folder to analysis/.
 """
 import json
+Category_Thresholds = {"Equipment" : 10,
+    "Medication" : 20,
+    "PPE" : 20,
+    "Wound Care" : 15
+}
+with open("healthcare_transactions.txt", "r") as file:
+    for line in file: 
+        parts = line.strip().split(",")
 
+for item in inventory:
 
-class YourInventoryItem:
+class MedicalSupplies:
+
     """
+    def __init__(self,name,quantity, category):
+        self.name = name
+        self.quantity = quantity
+        self.category = category
     TODO: rename this class to something that fits your scenario, and
     write a real docstring. What does one of these represent? At minimum
     you'll need a name and a quantity. Add what your stakeholder asked
-    for, not more and not less.
-    """
+    for, not more and not less."""
 
-    def __init__(self):
-        # TODO: add your own parameters (self, plus each attribute you're
-        # tracking) and store each one as self.whatever = whatever.
-        pass
+    def __init__(self,name,quantity, category):
+        self.name = name
+        self.quantity = quantity
+        self.category = category
 
     def is_low_stock(self):
         """TODO: write your own docstring."""
