@@ -34,8 +34,7 @@ class MedicalSupplies:
         self.category = category
 
     def is_low_stock(self):
-        """TODO: write your own docstring."""
-        """Checks wethere the supply quantity is at or below
+        """Checks wether the supply quantity is at or below
         the minimum threshold assigned to it's category"""
         # TODO: return True or False. Your stakeholder didn't say what
         # "low" means, so decide, and write down the assumption in
@@ -65,16 +64,15 @@ def read_batch_file(filepath):
 
 
 def validate_line(line):
-    """TODO: write your own docstring. What makes an ADD, REMOVE, or
-    SEARCH line valid? What do you return for a valid line, and what for
-    an invalid one?"""
     # TODO: implement. One choice worth making on purpose: a quantity can
     # be present but not a number ("five"). Wrap int(quantity) in a
     # try/except ValueError. That asks Python "did this work?" instead
     # of trying to predict every way it could fail.
-    """Check wether a transaction line has the correct fields
+    """
+    Check wether a transaction line has the correct number of fields
     and valid information. Return the parsed transaction if valid,
-    or None if invalid"""
+    or None if invalid.
+    """
     parts = line.strip().split(",")
     if not parts: 
         return None 
@@ -84,7 +82,7 @@ def validate_line(line):
     quantity = parts[2].strip()
     category = parts[3].strip()
 
-    #Check ADD transactions
+    #Validate "ADD" transactions
     if command == "ADD":
         if len(parts) != 4:
             return None
@@ -95,6 +93,7 @@ def validate_line(line):
         if quantity <= 0:
             return None
         return (command, name, quantity, category)
+    #Validate "REMOVE" transactions
     if command == "REMOVE":
         if len(parts) != 3:
             return None
@@ -105,19 +104,64 @@ def validate_line(line):
         if quantity <= 0:
             return None
         return (command, name, quantity,)
+    #Validate "SEARCH" transaction
     if command == "SEARCH":
             if len(parts) != 2:
                 return None
             return (command, name,)
     
 def process_transactions(lines):
-    """TODO: write your own docstring."""
+    """
+    Processes validated transactions and updates the inventory.
+    Takes a list of transaction lines and returns an inventory
+    dictionary containing medical supply objects.
+    """
     # TODO: implement. Loop over the lines, apply each valid one to your
     # collection of items, and print a specific message for each line
     # you skip. Return the collection at the end. The full inventory
     # printout is print_summary's job, not this function's.
-    
+    inventory = {}
 
+    for line in lines:
+        if not line.strip(): #Skips blank line and explains why
+            print(f"Line skipped: Blank Line.")
+            continue
+
+        transaction = validate_line(line) #Skips invalid line and explains why
+        if transaction is None:
+            print(f"Line skipped: Invalid Transaction.")
+            continue
+        command = transaction[0]
+        name = transaction[1]
+        if command == "ADD" or "REMOVE":
+            quantity = transaction[2]
+        
+        if command == "ADD":
+            category = transaction[3]
+            if name not in inventory:
+                inventory[name] = MedicalSupplies(name, 0, category)
+            if inventory[name].category != category:
+                print(f"Line skipped: Category mismatch.")
+                continue
+            inventory[name].quantity += quantity
+
+        elif command == "REMOVE":
+            if name not in inventory:
+                print(f"Line skipped: Item not found.")
+                continue
+            if inventory[name].quantity < quantity:
+                print(f"Line skipped: Insufficient stock.")
+                continue
+
+            inventory[name].quantity -= quantity
+        # Process SEARCH
+        elif command == "SEARCH":
+            if name in inventory:
+                print(f"{name}: {inventory[name].quantity} units")
+            else:
+                print(f"{name}: Item not found.")
+
+    return inventory
 
 def find_item(items, name):
     """TODO: write your own docstring."""
