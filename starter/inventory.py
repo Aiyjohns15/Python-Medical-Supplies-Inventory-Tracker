@@ -15,7 +15,7 @@ CATEGORY_THRESHOLDS = {"Equipment" : 10,
     "PPE" : 20,
     "Wound Care" : 15
 }
-
+Categories = ["Equipment", "Medication", "PPE", "Wound Care"]
 class MedicalSupplies:
 
     """
@@ -60,7 +60,7 @@ def read_batch_file(filepath):
     it returns.
     """
     # TODO: implement
-    with open(filepath , "r") as file:
+    with open("healthcare_transactions.txt", "r") as file:
         lines = file.readlines()
 
 
@@ -77,13 +77,25 @@ def validate_line(line):
     or None if invalid"""
     parts = line.strip().split(",")
     action = parts[0].strip()
-
+    
+    #Check ADD transactions
     if action == "ADD":
         if len(parts) != 4:
             return None
         name = parts[1].strip()
         quantity = parts[2].strip()
         category = parts[3].strip()
+    if name or category not in Categories:
+        return None
+    try:
+        quantity = int(quantity)
+    except ValueError:
+        return None
+
+    if quantity <= 0:
+            return None
+    return action, name, quantity, category
+
 
 def process_transactions(lines):
     """TODO: write your own docstring."""
