@@ -96,7 +96,7 @@ def validate_line(line):
         return (command, name, quantity, category)
     #Validate "REMOVE" transactions
     if command == "REMOVE":
-        quantity = parts[2].strip()
+        
         if len(parts) != 3:
             return None
         try:
@@ -104,7 +104,7 @@ def validate_line(line):
         except ValueError:
             return None
         try:
-            quantity = parts[2].strip()
+            quantity = int(parts[2].strip())
         except: IndexError
         if quantity <= 0:
             return None
