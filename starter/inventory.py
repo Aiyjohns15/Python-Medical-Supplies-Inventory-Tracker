@@ -10,16 +10,11 @@ Run it from your repo's top folder (not from inside this folder):
 Before your final push you'll rename this folder to analysis/.
 """
 import json
-Category_Thresholds = {"Equipment" : 10,
+CATEGORY_THRESHOLDS = {"Equipment" : 10,
     "Medication" : 20,
     "PPE" : 20,
     "Wound Care" : 15
 }
-with open("healthcare_transactions.txt", "r") as file:
-    for line in file: 
-        parts = line.strip().split(",")
-
-for item in inventory:
 
 class MedicalSupplies:
 
@@ -40,10 +35,20 @@ class MedicalSupplies:
 
     def is_low_stock(self):
         """TODO: write your own docstring."""
+        """Checks wethere the supply quantity is at or below
+        the minimum threshold assigned to it's category"""
         # TODO: return True or False. Your stakeholder didn't say what
         # "low" means, so decide, and write down the assumption in
         # REFLECTION.md's "Assumptions" section.
-        pass
+        if self.category == "Equipment":
+            return self.quatntity <= CATEGORY_THRESHOLDS["Equipment"]
+        elif self.category == "Medication":
+                    return self.quatntity <= CATEGORY_THRESHOLDS["Medication"]
+        elif self.category == "PPE":
+                    return self.quatntity <= CATEGORY_THRESHOLDS["PPE"]
+        elif self.category == "Wound Care":
+                    return self.quatntity <= CATEGORY_THRESHOLDS["Wound Care"]
+        else:  return False
 
 
 def read_batch_file(filepath):
@@ -55,7 +60,8 @@ def read_batch_file(filepath):
     it returns.
     """
     # TODO: implement
-    pass
+    with open(filepath , "r") as file:
+        lines = file.readlines()
 
 
 def validate_line(line):
@@ -66,8 +72,18 @@ def validate_line(line):
     # be present but not a number ("five"). Wrap int(quantity) in a
     # try/except ValueError. That asks Python "did this work?" instead
     # of trying to predict every way it could fail.
-    pass
+    """Check wether a transaction line has the correct fields
+    and valid information. Return the parsed transaction if valid,
+    or None if invalid"""
+    parts = line.strip().split(",")
+    action = parts[0].strip()
 
+    if action == "ADD":
+        if len(parts) != 4:
+            return None
+        name = parts[1].strip()
+        quantity = parts[2].strip()
+        category = parts[3].strip()
 
 def process_transactions(lines):
     """TODO: write your own docstring."""
