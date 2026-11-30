@@ -77,7 +77,7 @@ def validate_line(line):
     or None if invalid"""
     parts = line.strip().split(",")
     action = parts[0].strip()
-    
+
     #Check ADD transactions
     if action == "ADD":
         if len(parts) != 4:
@@ -85,14 +85,14 @@ def validate_line(line):
         name = parts[1].strip()
         quantity = parts[2].strip()
         category = parts[3].strip()
-    if name or category not in Categories:
+    if category not in Categories:
         return None
-    try:
-        quantity = int(quantity)
-    except ValueError:
-        return None
+        try:
+            quantity = int(quantity)
+        except ValueError:
+            return None
 
-    if quantity <= 0:
+        if quantity <= 0:
             return None
     return action, name, quantity, category
 
