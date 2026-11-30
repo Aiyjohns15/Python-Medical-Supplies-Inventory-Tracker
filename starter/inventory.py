@@ -76,34 +76,47 @@ def validate_line(line):
     and valid information. Return the parsed transaction if valid,
     or None if invalid"""
     parts = line.strip().split(",")
-    action = parts[0].strip()
+    if not parts: 
+        return None 
+    
+    command = parts[0].upper()
+    name = parts[1].strip()
+    quantity = parts[2].strip()
+    category = parts[3].strip()
 
     #Check ADD transactions
-    if action == "ADD":
+    if command == "ADD":
         if len(parts) != 4:
             return None
-        name = parts[1].strip()
-        quantity = parts[2].strip()
-        category = parts[3].strip()
-    if category not in Categories:
-        return None
         try:
-            quantity = int(quantity)
+            quantity = int(parts[2])
         except ValueError:
             return None
-
         if quantity <= 0:
             return None
-    return action, name, quantity, category
-
-
+        return (command, name, quantity, category)
+    if command == "REMOVE":
+        if len(parts) != 3:
+            return None
+        try:
+            quantity = int(parts[2])
+        except ValueError:
+            return None
+        if quantity <= 0:
+            return None
+        return (command, name, quantity,)
+    if command == "SEARCH":
+            if len(parts) != 2:
+                return None
+            return (command, name,)
+    
 def process_transactions(lines):
     """TODO: write your own docstring."""
     # TODO: implement. Loop over the lines, apply each valid one to your
     # collection of items, and print a specific message for each line
     # you skip. Return the collection at the end. The full inventory
     # printout is print_summary's job, not this function's.
-    pass
+    
 
 
 def find_item(items, name):
