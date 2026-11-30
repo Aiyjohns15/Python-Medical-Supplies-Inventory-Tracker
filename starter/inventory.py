@@ -61,6 +61,7 @@ def read_batch_file(filepath):
     # TODO: implement
     with open("healthcare_transactions.txt", "r") as file:
         lines = file.readlines()
+    return lines
 
 
 def validate_line(line):
@@ -79,11 +80,11 @@ def validate_line(line):
     
     command = parts[0].upper()
     name = parts[1].strip()
-    quantity = parts[2].strip()
-    category = parts[3].strip()
 
     #Validate "ADD" transactions
     if command == "ADD":
+        quantity = parts[2].strip()
+        category = parts[3].strip()
         if len(parts) != 4:
             return None
         try:
@@ -95,12 +96,16 @@ def validate_line(line):
         return (command, name, quantity, category)
     #Validate "REMOVE" transactions
     if command == "REMOVE":
+        quantity = parts[2].strip()
         if len(parts) != 3:
             return None
         try:
             quantity = int(parts[2])
         except ValueError:
             return None
+        try:
+            quantity = parts[2].strip()
+        except: IndexError
         if quantity <= 0:
             return None
         return (command, name, quantity,)
@@ -133,10 +138,9 @@ def process_transactions(lines):
             continue
         command = transaction[0]
         name = transaction[1]
-        if command == "ADD" or "REMOVE":
-            quantity = transaction[2]
         
         if command == "ADD":
+            quantity = transaction[2]
             category = transaction[3]
             if name not in inventory:
                 inventory[name] = MedicalSupplies(name, 0, category)
@@ -146,6 +150,7 @@ def process_transactions(lines):
             inventory[name].quantity += quantity
 
         elif command == "REMOVE":
+            quantity = transaction[2]
             if name not in inventory:
                 print(f"Line skipped: Item not found.")
                 continue
