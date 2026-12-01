@@ -18,10 +18,8 @@ CATEGORY_THRESHOLDS = {"Equipment" : 10,
 Categories = ["Equipment", "Medication", "PPE", "Wound Care"]
 class MedicalSupplies:
 
-    """
-    Represents an individual item in the inventory.
-    Stores the supply's name, quantity, and category
-    """
+    """Represents an individual item in the inventory.
+    Stores the supply's name, quantity, and category"""
 
     def __init__(self,name,quantity, category):
         self.name = name
@@ -43,24 +41,20 @@ class MedicalSupplies:
 
 
 def read_batch_file(filepath):
-    """
-    Read the batch file at `filepath` and return a list of its lines
+    """Read the batch file at `filepath` and return a list of its lines
     (strings), unchanged. Deciding whether a line is usable happens in
     validate_line(), not here. Use this docstring as the model for the
     ones you write below: what the function does, what it takes, and what
-    it returns.
-    """
+    it returns."""
     with open("healthcare_transactions.txt", "r") as file:
         lines = file.readlines()
     return lines
 
 
 def validate_line(line):
-    """
-    Check wether a transaction line has the correct number of fields
+    """Check wether a transaction line has the correct number of fields
     and valid information. Return the parsed transaction if valid,
-    or None if invalid.
-    """
+    or None if invalid."""
     parts = line.strip().split(",")
     if not parts: 
         return None 
@@ -103,11 +97,9 @@ def validate_line(line):
             return (command, name,)
     
 def process_transactions(lines):
-    """
-    Processes validated transactions and updates the inventory.
+    """Processes validated transactions and updates the inventory.
     Takes a list of transaction lines and returns an inventory
-    dictionary containing medical supply objects.
-    """
+    dictionary containing medical supply objects."""
     inventory = {}
 
     for line in lines:
@@ -151,20 +143,16 @@ def process_transactions(lines):
     return inventory
 
 def find_item(items, name):
-    """
-    Searches the inventory for an item by name.
+    """Searches the inventory for an item by name.
     Takes an inventory dictionary and an item name.
-    Returns the matching MedicalSupplies object or None if not found.
-    """
+    Returns the matching MedicalSupplies object or None if not found."""
     return items.get(name)
 
 
 def export_to_json(items, filepath="inventory.json"):
-    """
-    Exports the inventory to a JSON file.
+    """Exports the inventory to a JSON file.
     Converts each MedicalSupplies object into a dictionary
-    before saving the inventory.
-    """
+    before saving the inventory."""
     inventory_data = {}
 
     for name, item in items.items():
@@ -178,14 +166,21 @@ def export_to_json(items, filepath="inventory.json"):
 
 
 def print_summary(items):
-    """TODO: write your own docstring."""
-    # TODO: implement. This one only prints, so it doesn't need to return
-    # anything.
-    pass
+    """Prints a summary of the medical supplies inventory.
+    Takes an inventory dictionary and displays each supply's
+    name, quantity, and category."""
+    print("\n==== INVENTORY SUMMARY ====")
+
+    for name, item in items.items():
+        print(f"Item: {item.name}")
+        print(f"Quantity: {item.quantity}")
+        print(f"Category: {item.category}")
+        print("-----------------------------")
+    
 
 
 # TODO: point this at the data file for the scenario you chose.
-lines = read_batch_file("data/____________.txt")
+lines = read_batch_file("healthcare_transactions.txt")
 items = process_transactions(lines)
 print_summary(items)
 export_to_json(items)
