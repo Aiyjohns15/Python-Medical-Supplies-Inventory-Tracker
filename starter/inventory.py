@@ -175,6 +175,10 @@ def print_summary(items):
         print(f"Item: {item.name}")
         print(f"Quantity: {item.quantity}")
         print(f"Category: {item.category}")
+        if item.is_low_stock():
+            print("Stock Status: LOW STOCK - Restock needed")
+        else:
+            print("Stock Status: Sufficient Stock")
         print("-----------------------------")
     
 
