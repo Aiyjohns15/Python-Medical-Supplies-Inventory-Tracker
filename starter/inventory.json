@@ -1,0 +1,132 @@
+{
+    "Nitrile Exam Gloves (M)": {
+        "name": "Nitrile Exam Gloves (M)",
+        "quantity": 60,
+        "category": "PPE"
+    },
+    "Nitrile Exam Gloves (L)": {
+        "name": "Nitrile Exam Gloves (L)",
+        "quantity": 58,
+        "category": "PPE"
+    },
+    "Surgical Face Masks": {
+        "name": "Surgical Face Masks",
+        "quantity": 63,
+        "category": "PPE"
+    },
+    "Gauze Pads 4x4": {
+        "name": "Gauze Pads 4x4",
+        "quantity": 42,
+        "category": "Wound Care"
+    },
+    "Adhesive Bandages": {
+        "name": "Adhesive Bandages",
+        "quantity": 47,
+        "category": "Wound Care"
+    },
+    "Alcohol Prep Pads": {
+        "name": "Alcohol Prep Pads",
+        "quantity": 78,
+        "category": "Wound Care"
+    },
+    "Disposable Syringes 3mL": {
+        "name": "Disposable Syringes 3mL",
+        "quantity": 68,
+        "category": "Equipment"
+    },
+    "Saline Solution 500mL": {
+        "name": "Saline Solution 500mL",
+        "quantity": 72,
+        "category": "Medication"
+    },
+    "Digital Thermometers": {
+        "name": "Digital Thermometers",
+        "quantity": 123,
+        "category": "Equipment"
+    },
+    "Blood Pressure Cuffs": {
+        "name": "Blood Pressure Cuffs",
+        "quantity": 0,
+        "category": "Equipment"
+    },
+    "Cotton Balls": {
+        "name": "Cotton Balls",
+        "quantity": 88,
+        "category": "Wound Care"
+    },
+    "Medical Tape": {
+        "name": "Medical Tape",
+        "quantity": 65,
+        "category": "Wound Care"
+    },
+    "Tongue Depressors": {
+        "name": "Tongue Depressors",
+        "quantity": 94,
+        "category": "Equipment"
+    },
+    "Hand Sanitizer 8oz": {
+        "name": "Hand Sanitizer 8oz",
+        "quantity": 90,
+        "category": "PPE"
+    },
+    "Disposable Gowns": {
+        "name": "Disposable Gowns",
+        "quantity": 98,
+        "category": "PPE"
+    },
+    "Sharps Containers": {
+        "name": "Sharps Containers",
+        "quantity": 114,
+        "category": "Equipment"
+    },
+    "Elastic Bandages": {
+        "name": "Elastic Bandages",
+        "quantity": 1,
+        "category": "Wound Care"
+    },
+    "Ibuprofen 200mg": {
+        "name": "Ibuprofen 200mg",
+        "quantity": 29,
+        "category": "Medication"
+    },
+    "Acetaminophen 500mg": {
+        "name": "Acetaminophen 500mg",
+        "quantity": 45,
+        "category": "Medication"
+    },
+    "Antiseptic Wipes": {
+        "name": "Antiseptic Wipes",
+        "quantity": 48,
+        "category": "Wound Care"
+    },
+    "Urine Test Strips": {
+        "name": "Urine Test Strips",
+        "quantity": 81,
+        "category": "Equipment"
+    },
+    "Pulse Oximeters": {
+        "name": "Pulse Oximeters",
+        "quantity": 44,
+        "category": "Equipment"
+    },
+    "Face Shields": {
+        "name": "Face Shields",
+        "quantity": 59,
+        "category": "PPE"
+    },
+    "Cotton Swabs": {
+        "name": "Cotton Swabs",
+        "quantity": 17,
+        "category": "Wound Care"
+    },
+    "Compression Stockings": {
+        "name": "Compression Stockings",
+        "quantity": 86,
+        "category": "Wound Care"
+    },
+    "Latex-Free Tourniquets": {
+        "name": "Latex-Free Tourniquets",
+        "quantity": 59,
+        "category": "Equipment"
+    }
+}
