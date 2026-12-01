@@ -30,13 +30,13 @@ class MedicalSupplies:
         """Checks wether the supply quantity is at or below
         the minimum threshold assigned to it's category"""
         if self.category == "Equipment":
-            return self.quatntity <= CATEGORY_THRESHOLDS["Equipment"]
+            return self.quantity <= CATEGORY_THRESHOLDS["Equipment"]
         elif self.category == "Medication":
-                    return self.quatntity <= CATEGORY_THRESHOLDS["Medication"]
+                    return self.quantity <= CATEGORY_THRESHOLDS["Medication"]
         elif self.category == "PPE":
-                    return self.quatntity <= CATEGORY_THRESHOLDS["PPE"]
+                    return self.quantity <= CATEGORY_THRESHOLDS["PPE"]
         elif self.category == "Wound Care":
-                    return self.quatntity <= CATEGORY_THRESHOLDS["Wound Care"]
+                    return self.quantity <= CATEGORY_THRESHOLDS["Wound Care"]
         else:  return False
 
 
