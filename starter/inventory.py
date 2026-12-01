@@ -169,9 +169,13 @@ def process_transactions(lines):
     return inventory
 
 def find_item(items, name):
-    """TODO: write your own docstring."""
+    """
+    Searches the inventory for an item by name.
+    Takes an inventory dictionary and an item name.
+    Returns the matching MedicalSupplies object or None if not found.
+    """
     # TODO: implement
-    pass
+    return items.get(name)
 
 
 def export_to_json(items, filepath="inventory.json"):
