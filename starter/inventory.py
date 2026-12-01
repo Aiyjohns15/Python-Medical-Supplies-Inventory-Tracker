@@ -19,14 +19,9 @@ Categories = ["Equipment", "Medication", "PPE", "Wound Care"]
 class MedicalSupplies:
 
     """
-    def __init__(self,name,quantity, category):
-        self.name = name
-        self.quantity = quantity
-        self.category = category
-    TODO: rename this class to something that fits your scenario, and
-    write a real docstring. What does one of these represent? At minimum
-    you'll need a name and a quantity. Add what your stakeholder asked
-    for, not more and not less."""
+    Represents an individual item in the inventory.
+    Stores the supply's name, quantity, and category
+    """
 
     def __init__(self,name,quantity, category):
         self.name = name
@@ -36,9 +31,6 @@ class MedicalSupplies:
     def is_low_stock(self):
         """Checks wether the supply quantity is at or below
         the minimum threshold assigned to it's category"""
-        # TODO: return True or False. Your stakeholder didn't say what
-        # "low" means, so decide, and write down the assumption in
-        # REFLECTION.md's "Assumptions" section.
         if self.category == "Equipment":
             return self.quatntity <= CATEGORY_THRESHOLDS["Equipment"]
         elif self.category == "Medication":
@@ -58,17 +50,12 @@ def read_batch_file(filepath):
     ones you write below: what the function does, what it takes, and what
     it returns.
     """
-    # TODO: implement
     with open("healthcare_transactions.txt", "r") as file:
         lines = file.readlines()
     return lines
 
 
 def validate_line(line):
-    # TODO: implement. One choice worth making on purpose: a quantity can
-    # be present but not a number ("five"). Wrap int(quantity) in a
-    # try/except ValueError. That asks Python "did this work?" instead
-    # of trying to predict every way it could fail.
     """
     Check wether a transaction line has the correct number of fields
     and valid information. Return the parsed transaction if valid,
@@ -121,10 +108,6 @@ def process_transactions(lines):
     Takes a list of transaction lines and returns an inventory
     dictionary containing medical supply objects.
     """
-    # TODO: implement. Loop over the lines, apply each valid one to your
-    # collection of items, and print a specific message for each line
-    # you skip. Return the collection at the end. The full inventory
-    # printout is print_summary's job, not this function's.
     inventory = {}
 
     for line in lines:
@@ -157,7 +140,6 @@ def process_transactions(lines):
             if inventory[name].quantity < quantity:
                 print(f"Line skipped: Insufficient stock.")
                 continue
-
             inventory[name].quantity -= quantity
         # Process SEARCH
         elif command == "SEARCH":
@@ -174,15 +156,25 @@ def find_item(items, name):
     Takes an inventory dictionary and an item name.
     Returns the matching MedicalSupplies object or None if not found.
     """
-    # TODO: implement
     return items.get(name)
 
 
 def export_to_json(items, filepath="inventory.json"):
-    """TODO: write your own docstring. json.dump can't write your objects
-    directly, so turn each one into a dict first."""
-    # TODO: implement
-    pass
+    """
+    Exports the inventory to a JSON file.
+    Converts each MedicalSupplies object into a dictionary
+    before saving the inventory.
+    """
+    inventory_data = {}
+
+    for name, item in items.items():
+        inventory_data[name] = {
+            "name": item.name,
+            "quantity": item.quantity,
+            "category": item.category
+            }
+    with open(filepath, "w") as file:
+        json.dump(inventory_data, file, indent=4)
 
 
 def print_summary(items):
