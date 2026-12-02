@@ -181,7 +181,12 @@ def print_summary(items):
         else:
             print("Stock Status: Sufficient Stock")
         print("-----------------------------")
-
+    for name, item in items.items():
+        if item.is_low_stock():
+            low_stock.append(item)
+    print("\n==== LOW STOCK ====") 
+    print (low_stock)
+    
 
 # TODO: point this at the data file for the scenario you chose.
 lines = read_batch_file("healthcare_transactions.txt")
