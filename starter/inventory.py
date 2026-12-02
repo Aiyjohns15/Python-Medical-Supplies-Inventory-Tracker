@@ -169,6 +169,7 @@ def print_summary(items):
     """Prints a summary of the medical supplies inventory.
     Takes an inventory dictionary and displays each supply's
     name, quantity, and category."""
+    low_stock = []
     print("\n==== INVENTORY SUMMARY ====")
 
     for name, item in items.items():
@@ -180,7 +181,6 @@ def print_summary(items):
         else:
             print("Stock Status: Sufficient Stock")
         print("-----------------------------")
-    
 
 
 # TODO: point this at the data file for the scenario you chose.
