@@ -185,7 +185,12 @@ def print_summary(items):
         if item.is_low_stock():
             low_stock.append(item)
     print("\n==== LOW STOCK ====") 
-    print (low_stock)
+    for item in low_stock:
+        print(f"Item: {item.name}")
+        print(f"Quantity: {item.quantity}")
+        print(f"Category: {item.category}")
+        print("-----------------------------")
+    return low_stock
     
 
 # TODO: point this at the data file for the scenario you chose.
