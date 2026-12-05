@@ -117,7 +117,7 @@ This separation helps ensure that incorrect transaction records do not silently 
 
 From the project root directory, run:
 
-    python3 Analysis/inventory.py
+    python3 analysis/inventory.py
 
 
 ## Reflection:
