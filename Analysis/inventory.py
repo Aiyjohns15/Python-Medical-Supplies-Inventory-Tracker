@@ -91,14 +91,16 @@ def process_transactions(lines):
     Takes a list of transaction lines and returns an inventory
     dictionary containing medical supply objects."""
     inventory = {}
-
+    error_counts = 0
     for line in lines:
         if not line.strip(): #Skips blank line and explains why
+            error_counts += 1
             print(f"Line skipped: Blank Line.")
             continue
 
         transaction = validate_line(line) #Skips invalid line and explains why
         if transaction is None:
+            error_counts += 1
             print(f"Line skipped: Invalid Transaction.")
             continue
         command = transaction[0]
@@ -110,6 +112,7 @@ def process_transactions(lines):
             if name not in inventory:
                 inventory[name] = MedicalSupplies(name, 0, category)
             if inventory[name].category != category:
+                error_counts += 1
                 print(f"Line skipped: Category mismatch.")
                 continue
             inventory[name].quantity += quantity
@@ -117,9 +120,11 @@ def process_transactions(lines):
         elif command == "REMOVE":
             quantity = transaction[2]
             if name not in inventory:
+                error_counts += 1
                 print(f"Line skipped: Item not found.")
                 continue
             if inventory[name].quantity < quantity:
+                error_counts += 1
                 print(f"Line skipped: Insufficient stock.")
                 continue
             inventory[name].quantity -= quantity
@@ -129,8 +134,9 @@ def process_transactions(lines):
                 print(f"{name}: {inventory[name].quantity} units")
             else:
                 print(f"{name}: Item not found.")
-
-    return inventory
+    print()
+    print(f"Total skipped transactions: {error_counts}")
+    return inventory, error_counts
 
 def find_item(items, name):
     """Searches the inventory for an item by name.
@@ -185,6 +191,6 @@ def print_summary(items):
 
 # TODO: point this at the data file for the scenario you chose.
 lines = read_batch_file("healthcare_transactions.txt")
-items = process_transactions(lines)
+items, error_counts = process_transactions(lines)
 print_summary(items)
 export_to_json(items)
