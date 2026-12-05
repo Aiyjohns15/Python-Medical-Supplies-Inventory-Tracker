@@ -1,118 +1,138 @@
-# Programming Fundamentals Project: Inventory Tracker
+# Community Health Clinic Inventory Tracker
 
-**Replace this README before submitting your final project with:**
+**A Python-based inventory management system that helps community health clinics track medical supplies, identify low-stock items, and catch errors in inventory transaction records.**
 
-- **Title and one-line summary:** what you built and for whom.
-- **Business scenario:** your stakeholder, their problem, and why it
-  matters.
-- **What it does:** what your script does with the transaction file.
-- **Findings:** what your real run showed, such as how many lines were
-  skipped and why, and which items are low on stock.
-- **Key decisions:** your class attributes and why, your main assumption,
-  and your search approach with its Big-O.
-- **How to run it:** the exact command.
-- **Reflection:** 2-3 bullets on what you learned and what you'd improve,
-  linking to `analysis/REFLECTION.md`.
+## Business scenario:
 
-Write it for an employer who has never seen this assignment.
+A community health clinic needs a reliable way to monitor its medical supplies and identify items that require restocking.Staff members currently rely on transaction logs to track inventory additions, removals, and searches.
 
----
+The supply coordinator needs to know which supplies are running low within each category and whether any transaction records contain errors. Incorrect transactions could result in inaccurate inventory counts, making it difficult to determine whether essential medical supplies are available when needed.
 
-## Setup
+The objective is to automate inventory updates, validate transaction records, and generate a low-stock report.
 
-### 1. Start in a new folder
+## What it does: 
 
-Work in a folder that is **not** inside an existing git repo. Check with:
+The program reads and processes inventory transactions from healthcare_transactions.txt. 
 
-```bash
-git status
-```
+**The script:**
 
-You want to see `fatal: not a git repository`. If you see a branch name
-instead, `cd` somewhere else first, such as a new `marcy-projects` folder.
+   • Reads transaction records from a text file.
 
-### 2. Use the template, not Fork
+   • Validates transaction commands, required fields, quantities, and categories.
 
-On this repo's GitHub page, click **"Use this template" → "Create a new
-repository."** Don't click **Fork**: a fork stays linked to Marcy's repo,
-and this project is yours. Name it something like `inventory-tracker` and
-keep it **public**.
+   • Processes valid ADD and REMOVE transactions and increments inventory quantities accordingly.
+ 
+  • Processes SEARCH transactions to retrieve an item's current quantity.
 
-### 3. Clone your new repo
+   • Skips invalid transactions and prints explanations.
 
-From **your** new repo's page (not the template), copy the HTTPS URL from
-the green **Code** button:
+   • Maintains inventory using a dictionary of MedicalSupplies objects.
 
-```bash
-git clone <the URL you copied>
-cd <your-repo-name>
-```
+   • Identifies low-stock items using category-specific thresholds.
 
-### 4. Check `.gitignore`
+   • Displays a complete inventory summary and a separate low-stock report.
 
-Your repo already has a `.gitignore`. Confirm it has these lines, or create
-the file with them if it's missing:
+   • Exports the updated inventory to inventory.json.
 
-```
-.DS_Store
-.vscode/
-__pycache__/
-*.pyc
-.venv/
-venv/
-```
+## Findings: 
 
-- `.DS_Store`: Mac folder files that have nothing to do with your project.
-- `.vscode/`: your personal VS Code settings.
-- `__pycache__/` and `*.pyc`: files Python generates when it runs your
-  code.
-- `.venv/` and `venv/`: a Python virtual environment, if you make one to
-  install pandas for Above & Beyond.
+The program identifies malformed transaction records and reports them instead of allowing them to affect inventory counts.
 
-Don't ignore `inventory.json`. It's your script's output, and it's part of
-your project.
+### Transaction Validation Findings
 
-### 5. Put your name on the LICENSE
+During processing, the program encountered and skipped 5.12% lines in healthcare_transactions.txt .
 
-`LICENSE` is the MIT License, which lets others reuse your code with
-credit. Open it and replace `[YOUR NAME]` with your name, then commit:
+• **Blank lines**: Empty records in the transaction file.
 
-```bash
-git add LICENSE
-git commit -m "add my name to LICENSE"
-```
+• **Insufficient stock**: Removal requests exceeding the available quantity.
 
-## The project
+• **Invalid transactions**: Records containing incorrect formatting or invalid information.
 
-- Pick your stakeholder in `PROJECT_OVERVIEW.md` **and delete the other 3 data
-  files in `data/`**.
-- Open `CHECKLIST_RUBRIC.md`. The MVP checklist at the top is the
-  minimum to pass (it's also in the LMS), then Above & Beyond, then a
-  day-by-day plan, and the rubric at the bottom.
-- Write your code in `starter/inventory.py` and your reflection in
-  `starter/REFLECTION.md`.
-- Run your script from the repo's **top folder**, not from inside
-  `starter/`, or Python won't find `data/`:
+• **Items not found**: Search or removal requests referencing items that were not present in the inventory.
 
-  ```bash
-  python3 starter/inventory.py
-  ```
 
-- Commit as you go, not all at the end.
+### Low-Stock Findings
 
-## Before you submit
+The program identified two supplies that fell below their assigned category thresholds:
 
-Your final repo is for employers, not for school. Before your final push:
+| Medical Supply        | Category   | Quantity Remaining | Minimum Threshold |
+|-----------------------|------------|-------------------:|------------------:|
+| Blood Pressure Cuffs  | Equipment  | 0                  | 10                |
+| Elastic Bandages      | Wound Care | 1                  | 15                |
 
-- **Delete `CHECKLIST_RUBRIC.md` and `PROJECT_OVERVIEW.md`.** They're school-facing and stay in the LMS.
-- **Delete every Instructions (delete before your final push) block and
-  every `_TODO_` in `starter/REFLECTION.md`.** Keep the headings and your
-  answers.
-- **Rename the `starter` folder to `analysis`:**
+These findings alert staff that two supplies have fallen below their assigned category thresholds and need to be restocked.
 
-  ```bash
-  git mv starter analysis
-  ```
+## Key decisions:
 
-  Then run it with `python3 analysis/inventory.py`.
-- Replace this README with your own, using the sections at the top.
+### 1. Object-Oriented Programming
+
+   I created a **MedicalSupplies** class to represent individual inventory items.
+
+   Each object stores three attributes:
+
+   • **name**: Identifies the medical supply.
+
+   • **quantity**: Tracks the number of units available.
+
+   • **category**: Identifies the supply's inventory classification.
+
+   I also implemented an **is_low_stock()** method within the class so each object can determine whether its quantity falls below the minimum threshold for its category.
+
+### 2. Category-Specific Thresholds
+
+   I used a dictionary called CATEGORY_THRESHOLDS to assign different minimum stock levels to each supply category:
+
+   | Category   | Minimum Threshold |
+   |------------|------------------:|
+   | Equipment  | 10                |
+   | Medication | 20                |
+   | PPE        | 20                |
+   | Wound Care | 15                |
+
+### 3. Dictionary-Based Inventory and Search
+
+   I chose a dictionary to store inventory items, using each supply's name as its key and its MedicalSupplies object as its value. This allows the program to retrieve an item directly by name using the dictionary's .get() method.
+    
+   The search operation has an average-case time complexity of O(1), compared with O(n) for a linear search through a list. This approach is useful because the program performs repeated searches and inventory updates while processing the transaction file.
+
+### 4.  Input Validation and Error Handling
+
+I separated transaction validation from transaction processing.
+
+   • **validate_line()** checks whether a transaction contains valid information.
+
+   • **process_transactions()** applies valid transactions and checks whether they can be completed.
+
+   • **try/except** blocks handle invalid integer conversions and prevent malformed quantities from crashing the program.
+
+This separation helps ensure that incorrect transaction records do not silently affect inventory counts.
+
+
+## How to run it:
+ 
+### Requirements:
+
+   •Python 3
+
+  •The project files and transaction data file in their expected directory structure.
+
+From the project root directory, run:
+
+    python3 Analysis/inventory.py
+
+
+## Reflection:
+
+This project strengthened my understanding of Python fundamentals and how they can be applied to a practical business problem.
+
+• I learned how classes and objects can organize related inventory information and methods, making the program easier to maintain.
+
+• I learned the importance of validating input before processing it and using try/except to handle unexpected data without interrupting the entire program.
+
+• I learned how dictionaries provide average-case O(1) lookups. I would improve the program by adding line-number tracking, error counters, and automated tests to make transaction auditing and reporting more detailed.
+
+
+For additional insight, see `analysis/REFLECTION.md`.
+
+
+
