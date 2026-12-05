@@ -36,20 +36,19 @@ The program reads and processes inventory transactions from healthcare_transacti
 
 ## Findings: 
 
-The program identifies malformed transaction records and reports them instead of allowing them to affect inventory counts.
-
 ### Transaction Validation Findings
 
 During processing, the program encountered and skipped 5.12% lines in healthcare_transactions.txt .
 
-• **Blank lines**: Empty records in the transaction file.
+**Reasons that for skipping lines include:**
 
-• **Insufficient stock**: Removal requests exceeding the available quantity.
+• Blank lines
 
-• **Invalid transactions**: Records containing incorrect formatting or invalid information.
+• Insufficient stock
 
-• **Items not found**: Search or removal requests referencing items that were not present in the inventory.
+• Invalid transactions
 
+• Items not found
 
 ### Low-Stock Findings
 
@@ -80,7 +79,7 @@ These findings alert staff that two supplies have fallen below their assigned ca
 
 ### 2. Category-Specific Thresholds
 
-   I used a dictionary called CATEGORY_THRESHOLDS to assign different minimum stock levels to each supply category:
+   I used a dictionary called **CATEGORY_THRESHOLDS** to assign different minimum stock levels to each supply category:
 
    | Category   | Minimum Threshold |
    |------------|------------------:|
@@ -91,7 +90,7 @@ These findings alert staff that two supplies have fallen below their assigned ca
 
 ### 3. Dictionary-Based Inventory and Search
 
-   I chose a dictionary to store inventory items, using each supply's name as its key and its MedicalSupplies object as its value. This allows the program to retrieve an item directly by name using the dictionary's .get() method.
+   I chose a dictionary to store inventory items, using each supply's name as its key and its MedicalSupplies object as its value. This allows the program to retrieve an item directly by name using the dictionary's **.get()** method.
     
    The search operation has an average-case time complexity of O(1), compared with O(n) for a linear search through a list. This approach is useful because the program performs repeated searches and inventory updates while processing the transaction file.
 
